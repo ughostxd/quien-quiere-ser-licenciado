@@ -1,0 +1,204 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>¿Quién quiere ser Licenciado?</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div id="flashRojo"></div>
+
+    <div id="pantallaInicio">
+
+        <img src="images/logo.png" class="logo">
+
+        <img src="images/logo2.png" class="titulo-logo">
+
+        <button id="startButton">Iniciar Juego</button>
+
+    </div>
+
+    <div id="pantallaLobby" style="display: none;">
+
+        <h1>Selecciona tu rol</h1>
+
+        <div class="botonesLobby">
+
+            <div class="rol" id="adminButton">
+
+                <img src="images/JUECECITO.png" class="rolImagen">
+
+                <h2>Admin</h2>
+
+            </div>
+
+            <div class="rol" id="jugadorButton">
+
+                <img src="images/ABOGATITO.png" class="rolImagen">
+
+                <h2>Jugador</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div id="adminLogin" style="display: none;">
+
+        <input type="password" id="adminCode" placeholder="Código secreto">
+
+        <button id="entrarAdmin">Entrar</button>
+
+    </div>
+
+    <div id="adminPanel" style="display: none;">
+
+        <h1>Panel Admin 👨‍⚖️</h1>
+
+        <button id="crearSala">Crear Sala</button>
+
+    </div>
+
+    <div id="salaAdmin" style="display: none;">
+
+        <div id="topSala">
+
+            <h1 id="codigoSalaGrande">Sala: ----</h1>
+
+            <button id="empezarJuego">
+                Empezar Juego
+            </button>
+
+        </div>
+
+        <div style="margin-bottom: 30px;">
+
+            <button id="siguientePregunta">
+                Pregunta Siguiente
+            </button>
+
+        </div>
+
+        <div id="botonesPuntos">
+
+            <button id="punto1">
+                +1 Equipo 1
+            </button>
+
+            <button id="punto2">
+                +1 Equipo 2
+            </button>
+
+            <button id="punto3">
+                +1 Equipo 3
+            </button>
+
+            <button id="punto4">
+                +1 Equipo 4
+            </button>
+
+        </div>
+
+        <div id="rankingBoton">
+
+            <h1>Orden del Botón 🔴</h1>
+
+            <ol id="listaRanking"></ol>
+
+        </div>
+
+        <div class="equiposAdmin">
+
+            <div class="equipoAdmin">
+
+                <h2>Equipo 1</h2>
+
+                <ul id="adminLista1"></ul>
+
+            </div>
+
+            <div class="equipoAdmin">
+
+                <h2>Equipo 2</h2>
+
+                <ul id="adminLista2"></ul>
+
+            </div>
+
+            <div class="equipoAdmin">
+
+                <h2>Equipo 3</h2>
+
+                <ul id="adminLista3"></ul>
+
+            </div>
+
+            <div class="equipoAdmin">
+
+                <h2>Equipo 4</h2>
+
+                <ul id="adminLista4"></ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div id="pantallaJugador" style="display: none;">
+
+        <h1>Unirse a la Sala 👨‍💼</h1>
+
+        <input type="text" id="nombreJugador" placeholder="Tu nombre">
+
+        <input type="text" id="codigoJugador" placeholder="Código de sala">
+
+        <select id="equipoJugador">
+
+            <option value="">Selecciona equipo</option>
+
+            <option value="1">Equipo 1</option>
+
+            <option value="2">Equipo 2</option>
+
+            <option value="3">Equipo 3</option>
+
+            <option value="4">Equipo 4</option>
+
+        </select>
+
+        <button id="unirseSala">
+            Entrar
+        </button>
+
+    </div>
+
+    <div id="pantallaBoton" style="display: none;">
+
+        <img src="images/BOTONROJO.png" id="botonRojo">
+
+    </div>
+
+    <audio id="sonidoBoton" preload="auto">
+    <source src="sounds/boton.mp3" type="audio/mpeg">
+</audio>
+
+    <script src="/socket.io/socket.io.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
+```

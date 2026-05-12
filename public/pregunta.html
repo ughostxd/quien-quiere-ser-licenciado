@@ -1,0 +1,500 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pregunta</title>
+
+    <script src="/socket.io/socket.io.js"></script>
+
+    <style>
+
+        body {
+            margin: 0;
+
+            background: #020617;
+
+            color: white;
+
+            font-family: Arial, sans-serif;
+
+            overflow: hidden;
+        }
+
+        #contenedor {
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+            align-items: center;
+
+            height: 100vh;
+
+            padding: 40px;
+        }
+
+        #marcador {
+            display: flex;
+
+            gap: 30px;
+
+            margin-bottom: 40px;
+
+            font-size: 1.5rem;
+        }
+
+        .puntos {
+            background: rgba(255,255,255,0.08);
+
+            padding: 15px 25px;
+
+            border-radius: 15px;
+        }
+
+        #pregunta {
+            font-size: 3rem;
+
+            margin-bottom: 60px;
+
+            text-align: center;
+        }
+
+        .opciones {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 30px;
+
+            width: 80%;
+        }
+
+        .opcion {
+            background: linear-gradient(145deg, #0f172a, #1e293b);
+
+            border: 3px solid #3b82f6;
+
+            border-radius: 20px;
+
+            padding: 25px;
+
+            font-size: 2rem;
+
+            text-align: center;
+        }
+
+        #flashEquipo {
+            position: fixed;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 100%;
+
+            background: rgba(255,0,0,0.8);
+
+            display: none;
+
+            justify-content: center;
+            align-items: center;
+
+            font-size: 8rem;
+
+            font-weight: bold;
+
+            color: white;
+
+            z-index: 999;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div id="flashEquipo"></div>
+
+    <div id="contenedor">
+
+        <div id="marcador">
+
+            <div class="puntos">
+                Equipo 1: <span id="p1">0</span>
+            </div>
+
+            <div class="puntos">
+                Equipo 2: <span id="p2">0</span>
+            </div>
+
+            <div class="puntos">
+                Equipo 3: <span id="p3">0</span>
+            </div>
+
+            <div class="puntos">
+                Equipo 4: <span id="p4">0</span>
+            </div>
+
+        </div>
+
+        <div id="pregunta"></div>
+
+        <div class="opciones">
+
+            <div class="opcion"></div>
+
+            <div class="opcion"></div>
+
+            <div class="opcion"></div>
+
+            <div class="opcion"></div>
+
+        </div>
+
+    </div>
+
+<script>
+
+const socket = io();
+
+const flashEquipo = document.getElementById("flashEquipo");
+
+const preguntaTexto = document.getElementById("pregunta");
+
+const opciones = document.querySelectorAll(".opcion");
+
+const p1 = document.getElementById("p1");
+
+const p2 = document.getElementById("p2");
+
+const p3 = document.getElementById("p3");
+
+const p4 = document.getElementById("p4");
+
+let preguntaActual = 0;
+
+let puntosActuales = {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0
+};
+
+const preguntas = [
+
+    {
+        pregunta: "¿Qué son los organismos internacionales?",
+        opciones: [
+            "A) Empresas privadas",
+            "B) Organizaciones creadas por tratados entre Estados",
+            "C) Partidos políticos",
+            "D) Tribunales nacionales"
+        ]
+    },
+
+    {
+        pregunta: "¿Cuál de estos es un organismo internacional?",
+        opciones: [
+            "A) Netflix",
+            "B) FIFA",
+            "C) Organización de las Naciones Unidas",
+            "D) Coca-Cola"
+        ]
+    },
+
+    {
+        pregunta: "¿En qué año fue creada la Organización Mundial de la Salud?",
+        opciones: [
+            "A) 1919",
+            "B) 1948",
+            "C) 1980",
+            "D) 2005"
+        ]
+    },
+
+    {
+        pregunta: "¿Cuál es la principal función de la OMS?",
+        opciones: [
+            "A) Organizar elecciones",
+            "B) Promover la salud mundial",
+            "C) Crear videojuegos",
+            "D) Regular bancos"
+        ]
+    },
+
+    {
+        pregunta: "¿Cuál es el principal objetivo del Fondo Monetario Internacional?",
+        opciones: [
+            "A) Construir carreteras",
+            "B) Mantener la estabilidad económica mundial",
+            "C) Crear ejércitos",
+            "D) Administrar empresas"
+        ]
+    },
+
+    {
+        pregunta: "¿Qué organismo fue creado después de la Segunda Guerra Mundial en 1945?",
+        opciones: [
+            "A) OMC",
+            "B) OEA",
+            "C) ONU",
+            "D) FMI"
+        ]
+    },
+
+    {
+        pregunta: "¿Cómo se crean los organismos internacionales?",
+        opciones: [
+            "A) Por elecciones populares",
+            "B) Mediante tratados internacionales",
+            "C) Por decretos municipales",
+            "D) Por empresas privadas"
+        ]
+    },
+
+    {
+        pregunta: "¿Qué órgano de la OMS aprueba políticas y presupuestos?",
+        opciones: [
+            "A) Corte Internacional de Justicia",
+            "B) Asamblea Mundial de la Salud",
+            "C) Senado Internacional",
+            "D) Consejo Europeo"
+        ]
+    },
+
+    {
+        pregunta: "¿Cuál es una función del Banco Mundial?",
+        opciones: [
+            "A) Financiar proyectos de desarrollo",
+            "B) Organizar eventos deportivos",
+            "C) Crear constituciones",
+            "D) Administrar redes sociales"
+        ]
+    },
+
+    {
+        pregunta: "¿Qué conferencia dio origen al FMI y al Banco Mundial?",
+        opciones: [
+            "A) Conferencia de Viena",
+            "B) Conferencia de Bretton Woods",
+            "C) Conferencia de París",
+            "D) Conferencia de Roma"
+        ]
+    },
+
+    {
+        pregunta: "¿Cuál es la diferencia entre organismos universales y regionales?",
+        opciones: [
+            "A) Los universales incluyen países de todo el mundo",
+            "B) Los regionales incluyen a toda la ONU",
+            "C) No existe diferencia",
+            "D) Los universales solo tratan temas económicos"
+        ]
+    },
+
+    {
+        pregunta: "¿Por qué la OMS fue importante durante la pandemia de COVID-19?",
+        opciones: [
+            "A) Porque coordinó respuestas sanitarias internacionales",
+            "B) Porque creó leyes nacionales",
+            "C) Porque dirigió gobiernos",
+            "D) Porque eliminó impuestos"
+        ]
+    },
+
+    {
+        pregunta: "¿Cuál es la función del Consejo Ejecutivo de la OMS?",
+        opciones: [
+            "A) Resolver guerras",
+            "B) Ejecutar decisiones y políticas de la Asamblea",
+            "C) Crear monedas internacionales",
+            "D) Administrar bancos privados"
+        ]
+    },
+
+    {
+        pregunta: "¿Qué diferencia existe entre el Banco Mundial y el FMI?",
+        opciones: [
+            "A) El Banco Mundial financia desarrollo y el FMI estabilidad económica",
+            "B) Ambos solo financian empresas",
+            "C) El FMI construye hospitales",
+            "D) El Banco Mundial dirige la ONU"
+        ]
+    },
+
+    {
+        pregunta: "¿Por qué son importantes los organismos internacionales?",
+        opciones: [
+            "A) Porque reemplazan gobiernos nacionales",
+            "B) Porque promueven cooperación y solución de problemas globales",
+            "C) Porque eliminan fronteras",
+            "D) Porque crean constituciones mundiales"
+        ]
+    }
+
+];
+
+function mostrarPregunta() {
+
+    preguntaTexto.textContent = preguntas[preguntaActual].pregunta;
+
+    opciones[0].textContent = preguntas[preguntaActual].opciones[0];
+
+    opciones[1].textContent = preguntas[preguntaActual].opciones[1];
+
+    opciones[2].textContent = preguntas[preguntaActual].opciones[2];
+
+    opciones[3].textContent = preguntas[preguntaActual].opciones[3];
+
+}
+
+mostrarPregunta();
+
+socket.on("siguientePregunta", () => {
+
+    preguntaActual++;
+
+    if (preguntaActual >= preguntas.length) {
+
+        let ganador = "1";
+
+        let mayor = 0;
+
+        for (let equipo in puntosActuales) {
+
+            if (puntosActuales[equipo] > mayor) {
+
+                mayor = puntosActuales[equipo];
+
+                ganador = equipo;
+
+            }
+
+        }
+
+      document.body.innerHTML = `
+
+<style>
+
+body {
+    margin: 0;
+    overflow: hidden;
+    background: black;
+    font-family: Arial, sans-serif;
+}
+
+#pantallaGanador {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+
+    color: white;
+
+    font-size: 5rem;
+    font-weight: bold;
+
+    position: relative;
+    z-index: 2;
+
+    text-align: center;
+}
+
+.confeti {
+    position: fixed;
+
+    width: 12px;
+    height: 12px;
+
+    top: -20px;
+
+    animation: caer linear forwards;
+}
+
+@keyframes caer {
+
+    to {
+        transform: translateY(110vh) rotate(720deg);
+    }
+
+}
+
+</style>
+
+<div id="pantallaGanador">
+    🏆 GANÓ EL EQUIPO ${ganador} 🏆
+</div>
+
+<audio id="aplausos" autoplay>
+    <source src="sounds/aplausos.mp3" type="audio/mpeg">
+</audio>
+
+`;
+
+for (let i = 0; i < 250; i++) {
+
+    const confeti = document.createElement("div");
+
+    confeti.classList.add("confeti");
+
+    confeti.style.left = Math.random() * 100 + "vw";
+
+    confeti.style.backgroundColor = `
+        hsl(${Math.random() * 360}, 100%, 50%)
+    `;
+
+    confeti.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+    confeti.style.opacity = Math.random();
+
+    document.body.appendChild(confeti);
+
+}
+
+        return;
+
+    }
+
+    mostrarPregunta();
+
+});
+
+socket.on("actualizarPuntos", (puntos) => {
+
+    puntosActuales = puntos;
+
+    p1.textContent = puntos["1"];
+
+    p2.textContent = puntos["2"];
+
+    p3.textContent = puntos["3"];
+
+    p4.textContent = puntos["4"];
+
+});
+
+socket.on("flashEquipo", (equipo) => {
+
+    flashEquipo.style.display = "flex";
+
+    flashEquipo.textContent = `EQUIPO ${equipo}`;
+
+    setTimeout(() => {
+
+        flashEquipo.style.display = "none";
+
+    }, 2000);
+
+});
+
+</script>
+
+</body>
+</html>
+```

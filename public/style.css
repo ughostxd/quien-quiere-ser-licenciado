@@ -1,0 +1,218 @@
+body {
+    background-color: #0b1020;
+    color: white;
+
+    font-family: Arial, sans-serif;
+
+    margin: 0;
+}
+
+#pantallaInicio,
+#pantallaLobby,
+#adminPanel,
+#pantallaJugador,
+#pantallaBoton {
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    height: 100vh;
+}
+
+.logo {
+    position: absolute;
+
+    top: 20px;
+    left: 20px;
+
+    width: 100px;
+}
+
+.titulo-logo {
+    width: 700px;
+
+    margin-bottom: 40px;
+}
+
+button {
+    background: linear-gradient(145deg, #b30000, #ff1a1a);
+
+    color: white;
+
+    border: none;
+    border-radius: 50px;
+
+    padding: 18px 50px;
+
+    font-size: 1.5rem;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.botonesLobby {
+    display: flex;
+
+    gap: 60px;
+
+    margin-top: 40px;
+}
+
+.rol {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.rol:hover {
+    transform: scale(1.08);
+}
+
+.rolImagen {
+    width: 180px;
+}
+
+#adminLogin {
+    position: absolute;
+
+    top: 30px;
+    right: 30px;
+
+    display: flex;
+
+    gap: 10px;
+}
+
+input,
+select {
+    padding: 12px 20px;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 1rem;
+}
+
+#salaAdmin {
+    padding: 40px;
+}
+
+#topSala {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 30px;
+}
+
+.equiposAdmin {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 20px;
+
+    max-width: 900px;
+}
+
+.equipoAdmin {
+    background-color: rgba(255,255,255,0.08);
+
+    border-radius: 20px;
+
+    padding: 20px;
+
+    min-height: 220px;
+}
+
+.equipoAdmin h2 {
+    text-align: center;
+}
+
+ul {
+    list-style: none;
+
+    padding: 0;
+}
+
+li {
+    margin-top: 10px;
+}
+
+#rankingBoton {
+    margin-bottom: 30px;
+}
+
+#listaRanking {
+    font-size: 1.3rem;
+}
+
+#botonRojo {
+    width: 260px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+    user-select: none;
+}
+
+#botonRojo:hover {
+    transform: scale(1.08);
+}
+
+#botonRojo:active {
+    transform: scale(0.92);
+}
+#flashRojo {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: red;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition: opacity 0.15s;
+}
+#flashRojo {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: red;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition: opacity 0.15s;
+}
